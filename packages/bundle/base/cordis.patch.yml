@@ -107,6 +107,13 @@
     - id: llm-pi-ai
       name: '@deepseek-ai/dsh-llm-pi-ai'
 
+    # The LongCat adapter (OpenAI-format chat-completions). No key or endpoint is
+    # inlined: both resolve per request from the `llm-longcat:` settings section
+    # over this entry, with the key coming from the credential store below
+    # ($LONGCAT_API_KEY, or the web Models page writes it).
+    - id: llm-longcat
+      name: '@deepseek-ai/dsh-llm-longcat'
+
     - id: session-persistence-jsonl
       name: '@deepseek-ai/dsh-session-persistence-jsonl'
       config:
