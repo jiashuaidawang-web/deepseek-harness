@@ -2,6 +2,27 @@
 
 本文档说明如何将 LongCat 模型接入 DeepSeek Harness，包括代码结构、配置步骤和使用方法。
 
+## 0. 前置条件
+
+在开始之前，确认以下环境要求：
+
+- **Node.js v22.13+**（项目要求 `^22.19 || >=24`，pnpm 11.7.0 需要 v22.13+）
+- **pnpm 11.x**（通过 corepack 安装）
+
+如果 shell 默认是 Node v20，先切换：
+
+```bash
+nvm use 22
+```
+
+确认版本：
+
+```bash
+node --version   # 应显示 v22.x.x 或更高
+```
+
+> ⚠️ 如果跳过这一步，`pnpm install` 会报错 `ERR_UNKNOWN_BUILTIN_MODULE: No such built-in module: node:sqlite`。
+
 ## 1. 架构概述
 
 LongCat 通过 **OpenAI chat-completions 格式**接入，复用 OpenAI `/v1/chat/completions` 协议。接入方式为新建一个 adapter 包 `packages/llm/llm-longcat/`，仿照 `llm-deepseek` 的实现。
