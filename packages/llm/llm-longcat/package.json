@@ -11,16 +11,16 @@
     "directory": "packages/llm/llm-longcat"
   },
   "type": "module",
-  "main": "lib/index.js",
+  "main": "src/index.ts",
   "types": "lib/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./lib/types/index.d.ts",
-      "default": "./lib/index.js"
+      "default": "./src/index.ts"
     },
     "./invariant": {
       "types": "./lib/types/invariant.d.ts",
-      "default": "./lib/invariant.js"
+      "default": "./src/invariant.ts"
     },
     "./src/*": "./src/*",
     "./package.json": "./package.json"
